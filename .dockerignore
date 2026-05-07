@@ -1,0 +1,9 @@
+.DS_Store
+*.log
+**/.DS_Store
+**/node_modules
+**/dist
+backend/coverage
+backend/.env
+**/.env
+**/.env.*
