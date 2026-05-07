@@ -25,7 +25,7 @@
 repo/
 ├── frontend/              # React + Vite 前端
 ├── backend/               # Express + PostgreSQL 后端
-├── docker-compose.yml     # 本地多容器运行
+├── docker-entrypoint.sh   # 单容器启动脚本
 └── README.md
 ```
 
@@ -43,18 +43,24 @@ repo/
 
 ## 本地运行
 
-推荐继续使用仓库内的 `docker-compose.yml`：
+推荐使用外层 Dockerfile 运行完整环境；如果要本地开发，需要先自行启动 PostgreSQL，并配置后端 `DATABASE_URL`。
 
 ```bash
-cd repo
-docker compose up --build
+cd repo/backend
+pnpm install
+pnpm run dev
 ```
 
-启动后默认端口：
+```bash
+cd repo/frontend
+pnpm install
+pnpm run dev
+```
 
-- 前端：`http://localhost:3000`
+本地开发默认端口：
+
+- 前端：`http://localhost:5173`
 - 后端：`http://localhost:4000/api`
-- PostgreSQL：`localhost:5432`
 
 ## 外层 Docker 运行
 
